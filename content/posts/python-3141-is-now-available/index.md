@@ -16,22 +16,15 @@ legacyUrl: /2025/12/python-3141-is-now-available.html
 
 Python 3.14.1 is the first maintenance release of 3.14, containing around 558 bugfixes, build improvements and documentation changes since 3.14.0.
 
-[Major new features of the 3.14 series, compared to 3.13](https://www.python.org/downloads/release/python-3141/>www.python.org/downloads/release/python-3141/</a></p>
-<h1 id=)
+[www.python.org/downloads/release/python-3141/](https://www.python.org/downloads/release/python-3141/)
 
-[Some of the major new features and changes in Python 3.14 are:](https://www.python.org/downloads/release/python-3141/>www.python.org/downloads/release/python-3141/</a></p>
-<h1 id=)
+# Major new features of the 3.14 series, compared to 3.13
 
-[
+Some of the major new features and changes in Python 3.14 are:
 
 ## New features
 
-](https://www.python.org/downloads/release/python-3141/>www.python.org/downloads/release/python-3141/</a></p>
-<h1 id=)
-
-[](https://www.python.org/downloads/release/python-3141/>www.python.org/downloads/release/python-3141/</a></p>
-<h1 id=)-   [](https://www.python.org/downloads/release/python-3141/>www.python.org/downloads/release/python-3141/</a></p>
-    <h1 id=)[PEP 779](https://docs.python.org/3/whatsnew/3.14.html#whatsnew314-free-threaded-now-supported): Free-threaded Python is officially supported
+-   [PEP 779](https://docs.python.org/3/whatsnew/3.14.html#whatsnew314-free-threaded-now-supported): Free-threaded Python is officially supported
 -   [PEP 649](https://docs.python.org/3/whatsnew/3.14.html#whatsnew314-deferred-annotations): The evaluation of annotations is now deferred, improving the semantics of using annotations.
 -   [PEP 750](https://docs.python.org/3/whatsnew/3.14.html#pep-750-template-string-literals): Template string literals (t-strings) for custom string processing, using the familiar syntax of f-strings.
 -   [PEP 734](https://docs.python.org/3/whatsnew/3.14.html#pep-734-multiple-interpreters-in-the-standard-library): Multiple interpreters in the stdlib.

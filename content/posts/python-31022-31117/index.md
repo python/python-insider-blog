@@ -32,7 +32,6 @@ Python 3.12.15 is also a source-only security release, with security support con
 
 * gh-158446: Fix crashes or incorrect output when formatting float or complex values with precision close to INT_MAX.
 * CVE-2026-19553 — gh-156793: `ssl.SSLContext.wrap_bio()` now validates its `server_side`, `server_hostname`, and `session` arguments. `asyncio` also validates TLS `server_hostname` arguments. On Python 3.10, 3.11, and 3.12, missing hostnames with `check_hostname` enabled emit `DeprecationWarning` for compatibility; they raise `ValueError` on Python 3.13 and later.
-* CVE-2026-82049 — gh-157190: Fix a tarfile extraction-filter vulnerability involving hard links to symbolic links that could expose files outside the destination and change their permissions or modification times.
 * gh-157953: Update bundled libexpat to version 2.8.5.
 * CVE-2026-15310 — gh-156002: Bound `zipfile` decompression per read for bzip2 and LZMA members, and for Zstandard members on Python 3.14, preventing unbounded allocations from small compressed members. Third-party decompressors supplied by monkey-patching `_get_decompressor()` that lack `needs_input` and two-argument `decompress()` remain vulnerable.
 * CVE-2026-19672 — gh-155999: Prevent tarfile extraction filters from creating directories outside the destination for paths that leave it and then return.
@@ -44,6 +43,7 @@ Python 3.12.15 is also a source-only security release, with security support con
 
 ### Python 3.10.22, 3.11.17, 3.12.15 and 3.13.16
 
+* CVE-2026-82049 — gh-157190: Fix a tarfile extraction-filter vulnerability involving hard links to symbolic links that could expose files outside the destination and change their permissions or modification times. Python 3.14 and later were already protected because `os.link()` follows symbolic links since Python 3.14.0b1 (gh-81793).
 * CVE-2026-87910 — gh-157265: Apply tarfile extraction filters when a link falls back to extracting an archive member, skipping members rejected by the filter.
 
 ### Python 3.13.16 and 3.14.8
@@ -57,6 +57,22 @@ Python 3.12.15 is also a source-only security release, with security support con
 This XML hash-flooding protection was already included in Python 3.11.16.
 
 For the full details, see the [3.10.22 changelog](https://docs.python.org/release/3.10.22/whatsnew/changelog.html), [3.11.17 changelog](https://docs.python.org/release/3.11.17/whatsnew/changelog.html), [3.12.15 changelog](https://docs.python.org/release/3.12.15/whatsnew/changelog.html), [3.13.16 changelog](https://docs.python.org/release/3.13.16/whatsnew/changelog.html), and [3.14.8 changelog](https://docs.python.org/release/3.14.8/whatsnew/changelog.html).
+
+## Attention macOS 27.0 `IDLE` or `tkinter` users
+
+When running IDLE or other GUI applications that use the `tkinter` module, these
+applications may hang when using an application's menu command that opens a
+dialog (for example, IDLE's `About IDLE`, `Settings`, and `Open Module` commands)
+resulting in a spinning beach ball with `Force Quit` needed.
+
+This problem is due to an operating system behavior change in macOS 27.0 that is
+believed to affect all current versions of the Tk graphics toolkit and thus the
+`tkinter` module in all current Python versions.
+
+If you depend on Tk-based applications (like IDLE) on macOS, you may want to
+consider deferring installing macOS 27.0 until a Tk or macOS workaround is
+available or testing that your application workflow is not affected. Follow
+issue [#158053](https://github.com/python/cpython/issues/158053) for updates.
 
 ## And now for something completely different
 

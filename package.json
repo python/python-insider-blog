@@ -29,13 +29,13 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "^1.4.3",
     "@types/mdast": "^4.0.4",
     "@types/turndown": "^5.0.6",
     "fast-xml-parser": "^5.11.2",
     "oxlint": "^1.88.0",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "turndown": "^7.2.4",
     "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^6.0.3"

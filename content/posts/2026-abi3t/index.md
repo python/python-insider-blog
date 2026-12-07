@@ -92,7 +92,7 @@ For one, Python users commonly don't have a C compiler installed, so most extens
 
 Of course, we have access to reliable automation, sponsored storage & transfer (thanks to AWS, Fastly, and the other logos in PyPI's footer), and subsidized compute for compiling (thanks to GitHub &c.). As an extension author, you can set up [cibuildwheel](https://cibuildwheel.pypa.io/en/stable/) and watch it make, test and upload your 150 artefacts.
 
-The second disadvantage is, admittedly, a rather niche one: it's hard to add a new platform to the ecosystem. For example, many libraries on PyPI aren't built for the Raspberry Pi. This prompted the [piwheels](https://www.piwheels.org/) project, whick takes every native library on PyPI, compiles it for Raspberry Pi OS, and makes it available.
+The second disadvantage is, admittedly, a rather niche one: it's hard to add a new platform to the ecosystem. For example, many libraries on PyPI aren't built for the Raspberry Pi. This prompted the [piwheels](https://www.piwheels.org/) project, which takes every native library on PyPI, compiles it for Raspberry Pi OS, and makes it available.
 Less popular platforms … need to come with a C compiler installed.[^8]
 
 The final disadvantage I'll talk about is most relevant to the CPython core team. When a new CPython release is prepared, there's a point in time—the first beta—when its ABI is finalized. That's when native extensions can start building and releasing artefacts for the new Python. It's also about two months until the final release, when the fancy logo is revealed, fanfares sound, and ideally, everyone's ready to switch.
@@ -123,7 +123,7 @@ The `PyObject` structure defines the memory layout of the Python object header. 
 *I'll talk about 64-bit (8-byte) platforms for simplicity; some ABI variants use different sizes.*
 
 The reference count is the number of “things that need the object”.
-Whenever a new reference is made—for example, an object is stored in a variable or a list—etiher CPython or an extension adds one to an 8-byte number at an 8-byte offset from where the object starts in memory.
+Whenever a new reference is made—for example, an object is stored in a variable or a list—either CPython or an extension adds one to an 8-byte number at an 8-byte offset from where the object starts in memory.
 When a reference is released, one gets subtracted from that number, and when it drops to zero, the object is no longer needed, and CPython will destroy it and recycle its memory.
 
 The `PyObject` layout is essentially unchanged since [Python 0.9](https://github.com/smontanaro/python-0.9.1/blob/main/src/object.h#L93-L94) in 1991. When the Stable ABI was defined in 2009, it seemed safe to bet that it wouldn't need to change until Python 4.0 (which was then expected to come after 3.9, if not sooner).

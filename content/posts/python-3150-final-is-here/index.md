@@ -2,7 +2,7 @@
 title: Python 3.15.0 (final) is here!
 publishDate: '2026-10-09'
 author: Hugo van Kemenade
-description: 'A brand new Python here for you to enjoy!'
+description: 'Lazy imports, frozendict, Tachyon profiler, abi3t, extra colour, and much more!'
 tags:
   - releases
 published: true

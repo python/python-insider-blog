@@ -25,32 +25,32 @@ Some of the major new features and changes in Python 3.15 are:
 
 ### Interpreter improvements
 
-* [PEP 661](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-sentinel): Add `sentinel` built-in type
-* [PEP 686](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-utf8-default): Python now uses UTF-8 as the default encoding
-* [PEP 798](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-unpacking-in-comprehensions): Unpacking in comprehensions
 * [PEP 810](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-lazy-imports): Explicit lazy imports for faster startup times
 * [PEP 814](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-frozendict): Add `frozendict` built-in type
-* [PEP 829](https://peps.python.org/pep-0829/): Package startup configuration files
+* [PEP 661](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-sentinel): Add `sentinel` built-in type
+* [PEP 798](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-unpacking-in-comprehensions): Unpacking in comprehensions
+* [PEP 686](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-utf8-default): Python now uses UTF-8 as the default encoding
+* [PEP 829](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-startup-files): Package startup configuration files
 * The [experimental JIT compiler](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-jit) has been significantly upgraded, with 7-8% geometric mean performance improvement on x86-64 Linux over the standard interpreter, and 11-12% speedup on AArch64 macOS over the tail-calling interpreter
 * [Improved error messages](https://docs.python.org/3/whatsnew/3.15.html#improved-error-messages)
 
 ### Significant improvements in the standard library
 
-* [PEP 799](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-profiling-package): A dedicated profiling package for organizing Python profiling tools
 * [PEP 799](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-sampling-profiler): Tachyon: High frequency statistical sampling profiler
+* [PEP 799](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-profiling-package): A dedicated profiling package for organizing Python profiling tools
 * [More color](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-more-color)
 
 ### New typing features
 
-* [PEP 728](https://peps.python.org/pep-0728/): `TypedDict` with typed extra items
-* [PEP 747](https://docs.python.org/3/whatsnew/3.15.html#typing): Annotating type forms with `TypeForm`
-* [PEP 800](https://peps.python.org/pep-0800/): Disjoint bases in the type system
+* [PEP 728](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-typeddict): `TypedDict` with typed extra items
+* [PEP 747](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-typeform): Annotating type forms with `TypeForm`
+* [PEP 800](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-disjoint-base): Disjoint bases in the type system
 
 ### C API improvements
 
+* [PEP 803, 820, 793](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-abi3t): Stable ABI for free-threaded builds and related C API
 * [PEP 782](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-pybyteswriter): A new `PyBytesWriter` C API to create a Python bytes object
 * [PEP 788](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-c-api-interpreter-finalization): Protection against finalization in the C API
-* [PEP 803, 820, 793](https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-abi3t): Stable ABI for free-threaded builds and related C API
 
 ### Build changes
 

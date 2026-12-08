@@ -31,21 +31,21 @@ const maxCount = sortedTags[0]?.[1] ?? 1;
     </p>
   </div>
 
-  <div class="mt-10 animate-fade-up stagger-2 space-y-1.5">
+  <div class="mt-10 animate-fade-up stagger-2 grid grid-cols-[max-content_1fr_auto] gap-y-1.5">
     {sortedTags.map(([tag, count]) => {
       const pct = Math.round((count / maxCount) * 100);
       return (
         <a
           href={withBase(`/tags/${tag}`)}
-          class="group flex items-center gap-4 rounded-lg px-4 py-3 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
+          class="group col-span-3 grid grid-cols-subgrid items-center gap-x-4 rounded-lg px-4 py-3 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
         >
           <span
-            class="w-28 flex-shrink-0 text-sm font-semibold text-zinc-800 dark:text-zinc-200 truncate"
+            class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 whitespace-nowrap"
             style="font-family: var(--font-display);"
           >
             {tag}
           </span>
-          <div class="flex-1 h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+          <div class="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
             <div
               class="h-full rounded-full bg-[#306998] dark:bg-[#ffd43b] transition-all duration-500 group-hover:opacity-80"
               style={`width: ${Math.max(pct, 3)}%;`}

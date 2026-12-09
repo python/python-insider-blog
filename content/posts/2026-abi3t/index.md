@@ -10,7 +10,7 @@ As the CPython deputy developer in residence, I spend a lot of time doing small,
 In 2025 and 2026, the big task was `abi3t`: Stable ABI for Free-Threaded Builds.
 
 Everything about the feature is documented in [PEP 803](https://peps.python.org/pep-0803/), but there's a catch: the PEP assumes knowledge of Python's [C API](https://docs.python.org/3/c-api/index.html), so it isn't accessible to many Python programmers.
-If that's you, and you'd like to know what's going on, read on! If you already know the difference between API an ABI, skip ahead to the [Python-specific section](#cpythons-abi).
+If that's you, and you'd like to know what's going on, read on! If you already know the difference between an API and an ABI, skip ahead to the [Python-specific section](#cpythons-abi).
 
 
 ## API
@@ -126,7 +126,7 @@ The reference count is the number of “things that need the object”.
 Whenever a new reference is made—for example, an object is stored in a variable or a list—either CPython or an extension adds one to an 8-byte number at an 8-byte offset from where the object starts in memory.
 When a reference is released, one gets subtracted from that number, and when it drops to zero, the object is no longer needed, and CPython will destroy it and recycle its memory.
 
-The `PyObject` layout is essentially unchanged since [Python 0.9](https://github.com/smontanaro/python-0.9.1/blob/main/src/object.h#L93-L94) in 1991. When the Stable ABI was defined in 2009, it seemed safe to bet that it wouldn't need to change until Python 4.0 (which was then expected to come after 3.9, if not sooner).
+The `PyObject` layout is essentially unchanged [since 1990](https://github.com/python/cpython/blob/85a5fbbdfea617f6cc8fae82c9e8c2b5c424436d/Include/object.h#L64-L65). When the Stable ABI was defined in 2009, it seemed safe to bet that it wouldn't need to change until Python 4.0 (which was then expected to come after 3.9, if not sooner).
 
 That bet didn't pay off. In 2022, Python 3.12 introduced immortal objects, a major scalability improvement which would ideally require a single additional bit of information in every Python object. However, there's no bit available, and the memory layout is fixed, so [PEP 683](https://peps.python.org/pep-0683/) needed to get somewhat creative. The resulting implementation is somewhat fragile (we're still finding related bugs), but it works.
 
@@ -164,12 +164,12 @@ Python 3.15's `abi3t` is the first iteration.
 
 ## Thanks
 
-I'd like to thank Nathaniel Goldbaum for checking ecosystem compatibility and porting several libraries to `abi3t`; Steve Dower for [competing ideas](https://peps.python.org/pep-0809/); Paul Moore and Ralf Gommers for evaluating the packaging aspects; Victor Stinner for paving the way to a Stable ABI; Guido for canpaigning against the confusing term “Limited API”; and all others who jined the long PEP discussions.
+I'd like to thank Nathaniel Goldbaum for checking ecosystem compatibility and porting several libraries to `abi3t`; Steve Dower for [competing ideas](https://peps.python.org/pep-0809/); Paul Moore and Ralf Gommers for evaluating the packaging aspects; Victor Stinner for paving the way to a Stable ABI; Guido for campaigning against the confusing term “Limited API”; and all others who joined the long PEP discussions.
 
 I'd also like to thank [Bloomberg Engineering](https://www.bloomberg.com/company/what-we-do/engineering-cto/) for sponsoring my role as Deputy Core Developer in Residence at the Python Software Foundation.
 
 
-[^2]:  If Python defined `Point`, then PEP 387 (the backwards compatibility policy) would not apply.
+[^2]: If Python defined `Point`, then PEP 387 (the backwards compatibility policy) would not apply.
 [^3]: They typically get saved in separate *debug information*, in case you later need to know the original name for a given memory address. You need an external debugger to interpret that information.
 [^4]: Unless the `__init__` call didn't happen yet. Or was skipped entirely.
 [^8]: And a Rust compiler. And a Fortran compiler. And so on.

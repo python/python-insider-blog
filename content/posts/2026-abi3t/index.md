@@ -25,7 +25,7 @@ Python has a backwards-compatibility policy, [PEP 387](https://peps.python.org/p
 
 ## ABI
 
-Change one letter in `API` and you get a related term: `ABI`, the application *binary* interface.
+Change one letter in API and you get a related term: ABI, the application *binary* interface.
 This is also an interface, but where *API* is about the source code you write, the *ABI* is about the program that actually runs.
 
 Part of what makes these terms confusing is that in Python, there's not much difference. Say you define a class like this:
@@ -52,7 +52,7 @@ So, if a C++ program defines a `Point` class with `x` and `y` coordinates, the c
 ```
 
 Accesses to `x` get translated to accessing the first half of this chunk, and accesses to will `y` read/write the second half.
-Compared to name-based lookup, this some orders of magnitude faster, but it comes at the cost of flexibility. Any code that uses this class will be compiled the same way. If you decide that 8 bytes don't give you enough precision, or that this wastes too much memory and you want 4-byte values instead, any code that uses this class will need to be *recompiled* with the updated class definition:
+Compared to name-based lookup, this is some orders of magnitude faster, but it comes at the cost of flexibility. Any code that uses this class will be compiled the same way. If you decide that 8 bytes don't give you enough precision, or that this wastes too much memory and you want 4-byte values instead, any code that uses this class will need to be *recompiled* with the updated class definition:
 
 ```text
 ┌───────┬───────┐
@@ -139,7 +139,7 @@ There are a few other ways in which free-threading's changes `PyObject` would br
 - `PyObject` needs to be *bigger*, breaking extensions that define their own types and want to find “their” data after an object's header, at an 16-byte offset. [PEP 697](https://peps.python.org/pep-0697/) provides ways to deal with this[^17].
 - Module definitions also had fixed memory layout based on `PyObject` . [PEP 793](https://peps.python.org/pep-0793/) deals with that.
 
-`PyObject` was Stable ABI's biggest wart. We knew that for some time, even before free treading. The good news is that other known warts aren't *nearly* this big: once we deal with `PyObject`, we can bet that the rest of the Stable ABI can stay stable for another decade or two.[^18]
+`PyObject` was Stable ABI's biggest wart. We knew that for some time, even before free threading. The good news is that other known warts aren't *nearly* this big: once we deal with `PyObject`, we can bet that the rest of the Stable ABI can stay stable for another decade or two.[^18]
 
 ## The new Stable ABI
 
@@ -164,7 +164,7 @@ Python 3.15's `abi3t` is the first iteration.
 
 ## Thanks
 
-I'd like to thank Nathaniel Goldbaum for checking ecosystem compatibility and porting several libraries to `abi3t`; Steve Dower for [competing ideas](https://peps.python.org/pep-0809/); Paul Moore and Ralf Gommers for evaluating the packaging aspects; Victor Stinner for paving the way to a Stable ABI; Guido for campaigning against the confusing term “Limited API”; and all others who joined the long PEP discussions.
+I'd like to thank Nathan Goldbaum for checking ecosystem compatibility and porting several libraries to `abi3t`; Steve Dower for [competing ideas](https://peps.python.org/pep-0809/); Paul Moore and Ralf Gommers for evaluating the packaging aspects; Victor Stinner for paving the way to a Stable ABI; Guido for campaigning against the confusing term “Limited API”; and all others who joined the long PEP discussions.
 
 I'd also like to thank [Bloomberg Engineering](https://www.bloomberg.com/company/what-we-do/engineering-cto/) for sponsoring my role as Deputy Core Developer in Residence at the Python Software Foundation.
 
@@ -175,6 +175,6 @@ I'd also like to thank [Bloomberg Engineering](https://www.bloomberg.com/company
 [^8]: And a Rust compiler. And a Fortran compiler. And so on.
 [^11]: Unlike with data structures, functions names aren't always compiled away; the linker can look them up by name.
 [^13]: Platform ABIs are different. 32-bit and 64-bit platforms use different amounts of memory for a basic “number”. Binary formats or the way functions are called differ between Linux, Windows and macOS. And so on.
-[^17]: Unfortunately, PEP 697's API was designed specialized use cases, not for *everything* an extension does, so some improvements in this area are still necessary. Its advantage is that it's been implemented since Python 3.12, so many extensions can switch to it immediately.
+[^17]: Unfortunately, PEP 697's API was designed for specialized use cases, not for *everything* an extension does, so some improvements in this area are still necessary. Its advantage is that it's been implemented since Python 3.12, so many extensions can switch to it immediately.
 [^18]: Or at least, it shouldn't need *abrupt* changes. At least according to *my* crystal ball.
 [^19]: Two for each platform, so technically there's an unlimited number of them, with 42 being [officially supported](https://peps.python.org/pep-0011/#support-tiers).

@@ -156,7 +156,9 @@ For many extensions, those changes are too much work for the benefit. That's fin
 
 ## Further reading
 
-For more details, see [PEP 803](https://peps.python.org/pep-0803/). Hopefully, you'll now be able to follow it!
+
+For more details and context, see Nathan Goldbaum's blog, [What Every Python Developer Should Know About the CPython ABI](https://labs.quansight.org/blog/python-abi-abi3t).
+And for technical information, read [PEP 803](https://peps.python.org/pep-0803/). Hopefully, you'll now be able to follow it!
 
 ## The future
 

@@ -1,9 +1,10 @@
 ---
 title: Stable ABI for Free-Threaded Builds
-publishDate: 2026-12-14
+publishDate: 2026-12-11
 author: Petr Viktorin
-tags: []
+tags: [c-api, free-threading]
 published: true
+slug: abi3t
 ---
 
 As the CPython deputy developer in residence, I spend a lot of time doing small, unglamorous tasks, so that more of the fun stuff is left to volunteers. But, sometimes the Steering Council assigns me to a bigger task.

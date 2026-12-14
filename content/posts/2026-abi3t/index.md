@@ -1,6 +1,6 @@
 ---
 title: Stable ABI for Free-Threaded Builds
-publishDate: 2026-12-11
+publishDate: 2026-12-14
 author: Petr Viktorin
 tags: [c-api, free-threading]
 published: true

@@ -2,7 +2,7 @@
 title: Python 3.16.0 alpha 3 is now available
 publishDate: '2026-12-15'
 author: Savannah Ostrowski
-description: 'Try Python 3.16.0 alpha 3, featuring the new `??` operator for supplying a fallback when a value is `None`.'
+description: 'Try Python 3.16.0 alpha 3, featuring the new ?? operator for supplying a fallback when a value is `None`.'
 tags:
   - releases
 published: true

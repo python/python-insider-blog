@@ -2,7 +2,7 @@
 title: Python 3.16.0 alpha 3 is now available
 publishDate: '2026-12-15'
 author: Savannah Ostrowski
-description: 'This is an early developer preview of Python 3.16 https://www.python.org/downloads/release/python-3160a3/ Major new features of the 3.16 series, compared to ...'
+description: 'Try Python 3.16.0 alpha 3, featuring the new `??` operator for supplying a fallback when a value is `None`.'
 tags:
   - releases
 published: true

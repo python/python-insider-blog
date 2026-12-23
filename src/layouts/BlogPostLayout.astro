@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { formatDate, slugify, withBase } from "../lib/utils";
+import AuthorLinks from "../components/AuthorLinks.astro";
+import { formatDate, withBase } from "../lib/utils";
 
 interface Reference {
   type: string;
@@ -12,7 +13,7 @@ interface Props {
   title: string;
   publishDate: string;
   updatedDate?: string | null;
-  author: string;
+  authors: readonly string[];
   description?: string | null;
   tags?: readonly string[];
   slug?: string;
@@ -21,7 +22,7 @@ interface Props {
 }
 
 const isDev = import.meta.env.DEV;
-const { title, publishDate, updatedDate, author, description, tags, slug, legacyUrl, references = [] } = Astro.props;
+const { title, publishDate, updatedDate, authors, description, tags, slug, legacyUrl, references = [] } = Astro.props;
 const bloggerUrl = legacyUrl ? `https://pythoninsider.blogspot.com${legacyUrl}` : null;
 
 // Group references by type
@@ -68,7 +69,7 @@ const sortedGroups = [...refGroups.entries()]
         </div>
 
         <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
-          <a href={withBase(`/authors/${slugify(author)}`)} class="font-medium text-zinc-800 hover:text-[#306998] dark:text-zinc-200 dark:hover:text-[#ffd43b] transition-colors">{author}</a>
+          <AuthorLinks authors={authors} class="font-medium text-zinc-800 hover:text-[#306998] dark:text-zinc-200 dark:hover:text-[#ffd43b] transition-colors" />
           <span class="text-zinc-300 dark:text-zinc-600">/</span>
           <time datetime={publishDate}>{formatDate(publishDate)}</time>
           {updatedDate && (

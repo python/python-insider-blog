@@ -60,3 +60,22 @@ export function slugify(text: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
+
+const authorListFormat = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" });
+
+/**
+ * Joins author names for display: "A", "A and B", "A, B, and C".
+ */
+export function formatAuthors(authors: readonly string[]): string {
+  return authorListFormat.format(authors);
+}
+
+/**
+ * Like formatAuthors, but split into names and the separators between them,
+ * so that each name can be rendered as its own link.
+ */
+export function authorListParts(authors: readonly string[]): { name?: string; text: string }[] {
+  return authorListFormat
+    .formatToParts(authors)
+    .map((part) => (part.type === "element" ? { name: part.value, text: part.value } : { text: part.value }));
+}

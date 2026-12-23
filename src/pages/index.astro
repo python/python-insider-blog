@@ -3,7 +3,7 @@ export const prerender = true;
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PythonLogo from "../components/PythonLogo.astro";
-import { formatDate, postUrl, withBase, renderDescriptionLinks } from "../lib/utils";
+import { formatAuthors, formatDate, postUrl, withBase, renderDescriptionLinks } from "../lib/utils";
 import { getCollection } from "astro:content";
 
 const allPosts = await getCollection("posts");
@@ -14,7 +14,7 @@ const posts = allPosts
 const featured = posts[0];
 const recent = posts.slice(1, 9);
 const totalPosts = posts.length;
-const authors = new Set(posts.map((p) => p.data.author));
+const authors = new Set(posts.flatMap((p) => p.data.authors));
 ---
 
 <BaseLayout title="Python Insider" image={withBase("/og/index.png")} fullWidth>
@@ -60,7 +60,7 @@ const authors = new Set(posts.map((p) => p.data.author));
             </h1>
 
             <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
-              <span class="font-medium text-zinc-700 dark:text-zinc-300">{featured.data.author}</span>
+              <span class="font-medium text-zinc-700 dark:text-zinc-300">{formatAuthors(featured.data.authors)}</span>
               <span class="text-zinc-300 dark:text-zinc-600">&middot;</span>
               <time datetime={featured.data.publishDate.toISOString()}>{formatDate(featured.data.publishDate.toISOString())}</time>
             </div>
@@ -125,7 +125,7 @@ const authors = new Set(posts.map((p) => p.data.author));
               </h3>
             </a>
             <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-400 dark:text-zinc-500">
-              <span class="font-medium text-zinc-500 dark:text-zinc-400">{post.data.author}</span>
+              <span class="font-medium text-zinc-500 dark:text-zinc-400">{formatAuthors(post.data.authors)}</span>
               <span class="text-zinc-300 dark:text-zinc-700">&middot;</span>
               <time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate.toISOString())}</time>
             </div>

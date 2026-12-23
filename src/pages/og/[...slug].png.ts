@@ -4,6 +4,7 @@ import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { OgImage } from "../../lib/og-image";
 import { getFonts } from "../../lib/og-fonts";
+import { formatAuthors } from "../../lib/utils";
 
 export const prerender = true;
 
@@ -15,7 +16,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
       params: { slug: post.id },
       props: {
         title: post.data.title,
-        author: post.data.author,
+        author: formatAuthors(post.data.authors),
         publishDate: post.data.publishDate,
         tags: post.data.tags,
       },

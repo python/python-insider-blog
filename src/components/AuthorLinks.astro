@@ -1,0 +1,13 @@
+---
+import { authorListParts, slugify, withBase } from "../lib/utils";
+
+interface Props {
+  authors: readonly string[];
+  /** Classes applied to each author link. */
+  class?: string;
+}
+
+const { authors, class: linkClass } = Astro.props;
+---
+
+<span>{authorListParts(authors).map((part) => part.name ? <a href={withBase(`/authors/${slugify(part.name)}`)} class={linkClass}>{part.text}</a> : part.text)}</span>

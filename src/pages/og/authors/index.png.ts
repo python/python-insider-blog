@@ -10,7 +10,7 @@ export const prerender = true;
 export const GET: APIRoute = async () => {
   const allPosts = await getCollection("posts");
   const publishedPosts = allPosts.filter((p) => p.data.published);
-  const authors = new Set(publishedPosts.map((p) => p.data.author));
+  const authors = new Set(publishedPosts.flatMap((p) => p.data.authors));
 
   const fonts = await getFonts();
 

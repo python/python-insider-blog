@@ -72,7 +72,7 @@ const { year, posts, allYears, topTags, totalTags } = Astro.props;
             slug={post.id}
             title={post.data.title}
             publishDate={post.data.publishDate.toISOString()}
-            author={post.data.author}
+            authors={post.data.authors}
             description={post.data.description}
             tags={post.data.tags}
           />

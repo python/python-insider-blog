@@ -15,9 +15,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   const authorMap = new Map<string, typeof publishedPosts>();
   for (const post of publishedPosts) {
-    const slug = slugify(post.data.author);
-    if (!authorMap.has(slug)) authorMap.set(slug, []);
-    authorMap.get(slug)!.push(post);
+    for (const name of post.data.authors) {
+      const slug = slugify(name);
+      if (!authorMap.has(slug)) authorMap.set(slug, []);
+      authorMap.get(slug)!.push(post);
+    }
   }
 
   return allAuthors
@@ -132,7 +134,7 @@ const avatarUrl = author.avatar || (author.github ? `https://github.com/${author
           slug={post.id}
           title={post.data.title}
           publishDate={post.data.publishDate.toISOString()}
-          author={post.data.author}
+          authors={post.data.authors}
           description={post.data.description}
           tags={post.data.tags}
         />

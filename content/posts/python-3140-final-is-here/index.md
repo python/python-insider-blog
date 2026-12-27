@@ -71,7 +71,7 @@ The installer we offer for Windows is being replaced by our new install manager,
 
 # And now for something completely different
 
-Edgar Allen Poe died on 7th October 1849.
+Edgar Allan Poe died on 7th October 1849.
 
 As we all recall from [3.14.0a1](https://discuss.python.org/t/python-3-14-0-alpha-1/68039#p-199032-and-now-for-something-completely-different-3), piphilology is the creation of mnemonics to help memorise the digits of *π*, and the number of letters in each word in a pi-poem (or “piem”) successively correspond to the digits of *π*.
 

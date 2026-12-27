@@ -61,10 +61,10 @@ export function slugify(text: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-const authorListFormat = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" });
+const authorListFormat = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" });
 
 /**
- * Joins author names for display: "A", "A and B", "A, B, and C".
+ * Joins author names for display: "A", "A and B", "A, B and C".
  */
 export function formatAuthors(authors: readonly string[]): string {
   return authorListFormat.format(authors);

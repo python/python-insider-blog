@@ -57,6 +57,13 @@ repos:
       - id: oxlint
         priority: check
 
+  - repo: https://github.com/oxipng/oxipng
+    rev: 36f3ef8aac65ecf1761739ea2f2e530281f1312b  # frozen: v10.2.1
+    hooks:
+      - id: oxipng
+        args: ["--strip=all"]
+        priority: fix
+
   - repo: local
     hooks:
       - id: typecheck

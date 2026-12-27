@@ -1,4 +1,4 @@
-import { config, fields, collection } from "@keystatic/core";
+import { config, fields, collection, type BasicFormField } from "@keystatic/core";
 import { inline } from "@keystatic/core/content-components";
 
 const knownAuthors = [
@@ -40,6 +40,36 @@ const knownTags = [
   "history",
   "Rust",
 ];
+
+/**
+ * The post author(s), edited as one comma-separated text box.
+ * Stored as a plain string for a single author (as existing posts are),
+ * or as a list for co-authored posts.
+ */
+function authorField(): BasicFormField<string> {
+  const text = fields.text({
+    label: "Author(s)",
+    description: `Separate co-authors with commas. Known authors: ${knownAuthors.join(", ")}`,
+    validation: { isRequired: true },
+  });
+  const toText = (value: unknown) => (Array.isArray(value) ? value.join(", ") : value) as string | undefined;
+  return {
+    kind: "form",
+    label: text.label,
+    Input: text.Input,
+    defaultValue: text.defaultValue,
+    parse: (value) => text.parse(toText(value), undefined),
+    serialize(value) {
+      const names = value
+        .split(",")
+        .map((name) => name.trim())
+        .filter(Boolean);
+      return { value: names.length > 1 ? names : names[0] };
+    },
+    validate: (value) => text.validate(value, undefined),
+    reader: { parse: (value) => text.reader.parse(toText(value)) },
+  };
+}
 
 const referenceComponents = {
   Pep: inline({
@@ -129,11 +159,7 @@ export default config({
         title: fields.slug({ name: { label: "Title" } }),
         publishDate: fields.date({ label: "Publish Date", validation: { isRequired: true } }),
         updatedDate: fields.date({ label: "Updated Date" }),
-        author: fields.text({
-          label: "Author",
-          description: `Known authors: ${knownAuthors.join(", ")}`,
-          validation: { isRequired: true },
-        }),
+        author: authorField(),
         description: fields.text({ label: "Description", multiline: true }),
         tags: fields.multiselect({
           label: "Tags",

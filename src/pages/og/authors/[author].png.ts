@@ -15,8 +15,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   const authorCounts = new Map<string, number>();
   for (const post of publishedPosts) {
-    const slug = slugify(post.data.author);
-    authorCounts.set(slug, (authorCounts.get(slug) || 0) + 1);
+    for (const name of post.data.authors) {
+      const slug = slugify(name);
+      authorCounts.set(slug, (authorCounts.get(slug) || 0) + 1);
+    }
   }
 
   return allAuthors

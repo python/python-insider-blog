@@ -2,7 +2,7 @@ export const prerender = true;
 
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { postUrl } from "../lib/utils";
+import { formatAuthors, postUrl } from "../lib/utils";
 
 export const GET: APIRoute = async () => {
   const posts = await getCollection("posts");
@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
       url: postUrl(p.id, p.data.publishDate),
       title: p.data.title,
       description: p.data.description || "",
-      author: p.data.author,
+      author: formatAuthors(p.data.authors),
       date: p.data.publishDate.toISOString(),
       tags: p.data.tags,
     }));

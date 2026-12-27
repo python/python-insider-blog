@@ -22,7 +22,7 @@ export async function GET(context: APIContext) {
       pubDate: post.data.publishDate,
       description: post.data.description ?? "",
       link: withBase(`${postUrl(post.id, post.data.publishDate)}/`),
-      customData: `<dc:creator>${post.data.author}</dc:creator>`,
+      customData: post.data.authors.map((name) => `<dc:creator>${name}</dc:creator>`).join(""),
       categories: post.data.tags,
     })),
   });

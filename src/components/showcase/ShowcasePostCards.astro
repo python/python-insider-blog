@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { formatDate, postUrl, withBase } from "../../lib/utils";
+import { formatAuthors, formatDate, postUrl, withBase } from "../../lib/utils";
 
 const allPosts = await getCollection("posts");
 const recentPosts = allPosts
@@ -49,7 +49,7 @@ const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10
             {post.data.title}
           </h4>
           <div class="mt-1 flex items-center gap-2 text-xs text-zinc-400 dark:text-zinc-500">
-            <span class="font-medium text-zinc-500 dark:text-zinc-400">{post.data.author}</span>
+            <span class="font-medium text-zinc-500 dark:text-zinc-400">{formatAuthors(post.data.authors)}</span>
             <span class="text-zinc-300 dark:text-zinc-700">&middot;</span>
             <time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate.toISOString())}</time>
           </div>

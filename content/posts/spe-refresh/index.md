@@ -45,13 +45,13 @@ click on any point to see the individual results. That little dip in the
 blue line on Christmas Eve, for example, represents [112 benchmarks](https://speed.python.org/changes/?rev=e67114d12f1301e507ca75b86ab199cafaa92c41&exe=12&env=1).
 
 Incidentally, the [machine responsible for the blue line](https://speed.python.org/about/#machine-x86)
-was donated to the PSF by HP back in 2011!
+was donated to the PSF by HP back in 2011, almost 15 years ago.
 
 We also fixed a rather serious security issue. Until December, *anyone*
 could upload benchmark results to speed.python.org. Absolutely no
 authentication required! You could have made CPython look twice as
 fast without changing a single line of code. We've since restricted uploads
-to close this gaping gap, that somehow went unnoitcied for many years!
+to close this gaping gap, that somehow went unnoticed for many years.
 
 There's still plenty to do. I'd like to improve the site on mobile and
 possibly bring the results from [memory.python.org](https://memory.python.org/)
@@ -64,4 +64,4 @@ their fellowship, which gives me the time to work on projects like this.
 
 [Take a look around](https://speed.python.org/), and if you spot a bug or have
 a feature idea, please [open an issue in the Codespeed repository](https://github.com/python/codespeed/issues).
-I'd love to hear what would make the site more useful to you!
+I'd love to hear what would make the site more useful to you.
